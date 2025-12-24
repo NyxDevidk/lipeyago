@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Frase com Emojis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Inter, system-ui, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(
+        270deg,
+        #ff0000,
+        #ff7f00,
+        #ffff00,
+        #00ff00,
+        #0000ff,
+        #4b0082,
+        #8b00ff
+      );
+      background-size: 600% 600%;
+      animation: rainbow 15s ease infinite;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 28px;
+      pointer-events: none;
+      animation: fall linear forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-10vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      z-index: 10;
+      padding: 48px 72px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 1.2s ease;
+    }
+
+    .phrase {
+      color: #ffffff;
+      font-size: clamp(26px, 4vw, 52px);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.4;
+      letter-spacing: 0.6px;
+    }
+
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="phrase">
+      O Lipe é Gay #lgbt
+    </div>
+  </div>
+
+  <script>
+    const emojis = ["🍑", "🏳️‍🌈", "🧩", "🍆", "💅", "🌈"];
+    const emojiInterval = 150;
+
+    function spawnEmoji() {
+      const emoji = document.createElement("div");
+      emoji.classList.add("emoji");
+      emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.fontSize = 20 + Math.random() * 30 + "px";
+
+      const duration = 4 + Math.random() * 4;
+      emoji.style.animationDuration = duration + "s";
+
+      document.body.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(spawnEmoji, emojiInterval);
+  </script>
+
+</body>
+</html>
